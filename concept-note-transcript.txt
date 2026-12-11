@@ -1,0 +1,69 @@
+=== PAGE 1 OF 2 ===
+NLDSL DigiTwin GRAND CHALLENGE
+STAGE 1: CONCEPT NOTE -TEMPLATE
+Instructions: Concept Note must not exceed 2 pages. While Submission file should be Teamname_date.
+A. Basic Details
+Team Name Beyond_Logic
+Team Lead (Full Name) Neev Modh
+Concept / Solution Title EvacuTwin – Pit-to-Port Evacuation Digital Twin for Coal Silo Sidings (Talcher–Paradip
+Corridor)
+Focus Sector DigiTwin Theme – Sector 03: Mining & Mineral Sectors
+B. Problem Statement
+What specific logistics problem related to Digital Twin are you addressing and why does it matter?
+Problem: India's coal moves from mine to plant and port through a fragile handover between mine silos/sidings and Indian
+Railways rakes. Coal is the largest commodity in Railways' 1,670 MT freight loading (FY26) and about half of its freight
+revenue, yet siding operations are still planned manually, first-come-first-served, on spreadsheets and phone calls.
+Why it matters: (1) Rake shortfall – in April 2026 MCL loaded ~103 rakes/day against a plan of 125, and Coal India 313 vs 400
+(78%) (Ministry of Coal); Talcher's Lingaraj silo can load 22 rakes/day but is held back by rake availability. (2) Demurrage –
+charged per wagon-hour beyond free time (5 h for mechanised loading of open wagons), on the whole rake if a single wagon
+overstays. (3) Losses – transit/stockpile losses of 1.8–6.6% vs a 0.2–0.8% norm, and 25–32% calorific-value slippage between
+mine and plant at some stations (Rajya Sabha, Feb 2025). (4) Scale – 72 of 139 First Mile Connectivity silo/rapid-loading
+projects (~589 of 1,319 MTPA) are already commissioned (Jul 2026), and Rail-Sea-Rail coal via Paradip/Dhamra is targeted to
+double from ~60 to ~120 MT/yr. Every new silo must be scheduled against uncertain rake arrivals – with no decision tool built
+for Indian Railways' rules.
+C. Proposed Digital Twin Concept
+At a concept level: what physical asset, process, or system will your Digital Twin represent and what value will it add?
+Asset / system represented: A cluster of mechanised coal silos and rapid-loading sidings and the rail evacuation chain that
+follows: mine → conveyor → silo → rapid loading → siding → rail corridor → Paradip port stockyard and berth. Prototype
+corridor: MCL Talcher → Paradip.
+How it works: (1) Sync layer – a ULIP adapter ingests FOIS-style rake milestones, FASTag/VAHAN truck events and port (PCS)
+berth events, plus a live public feed (CEA daily power-plant coal stocks) and a physical IoT silo-level sensor. (2) Twin state –
+live silo tonnage, grade and age; rake position, ETA and free-time clock. (3) Simulation – a discrete-event model rolls the chain
+forward 24–72 hours under disruptions (rake bunching, conveyor trips, monsoon, berth slips). (4) Optimisation – a constraint
+solver assigns and sequences rakes to silos to minimise demurrage, under-loading, silo overflow/stock-out and grade
+mismatch. (5) Decision UI – map, Gantt and ₹ KPIs; a planner accepts a plan and it writes back to the twin, closing the loop.
+Data: Official portal sources (PM GatiShakti UGI rail/siding layers, DFCCIL, IPA and MoPSW port cargo, IHMCL FASTag toll
+counts, LDB dwell reports, LGD) plus CEA daily plant coal stocks, IBM mineral production and Ministry of Coal/Railways
+loading data. Siding-level rake data is synthetic (calibrated) until ULIP/FOIS access is granted.
+Value: Every rake decision is priced in rupees. Illustratively, cutting excess detention by one hour per rake at a 20-rake/day
+cluster saves ~₹6 crore/year at the commonly cited ₹150/wagon-hour base demurrage rate (team estimate, to be validated).
+D. Digital Twin Capability Snapshot
+
+=== PAGE 2 OF 2 ===
+Tick all that conceptually apply to your proposed solution:
+Real-time monitoring☑
+Predictive analytics☑
+Scenario / simulation capability☑
+Optimizations / prescriptive recommendations☑
+Data integration and interoperability☑
+Security and Data Privacy☑
+F. Innovation / What Makes This Different
+• India-rules-aware: global tools (Rio Tinto/BHP control towers, ABB, Siemens) assume one owner of the whole chain;
+EvacuTwin encodes Indian Railways' commercial rules (whole-rake demurrage, free time, under-loading penalties) across
+mine, Railways, port and plant.
+• Decision, not dashboard: the best global result in pit-to-port came from scheduling optimisation (Rio Tinto–CSIRO: ~1 Mt/yr
+extra throughput, planning time cut from ~5 h to under 1 h). We pair the twin with an optimiser benchmarked against FIFO
+on identical scenarios, with confidence intervals.
+• Real asset sync: a physical sensor silo updates the twin live, alongside a genuinely live public data feed – not only simulated
+data.
+• ULIP-ready & open: a schema-tested ULIP adapter (FOIS, FASTag/VAHAN, PCS) runs on clearly labelled synthetic data and
+swaps to live APIs once access is granted. Coal quality is tracked pile-to-rake. Built on a light open-source stack (Python,
+SimPy, OR-Tools) deployable at any siding.
+G. Expected Impact
+Operational KPIs (optimiser vs current FIFO practice): excess rake detention (hours/rake), ₹ demurrage avoided per day,
+rakes loaded per day, % under-loaded rakes, silo overflow/stock-out events, % grade-compliant dispatch, and planner re-plan
+time.
+Wider impact: faster rake turnaround frees wagons for the system, supporting power-plant coal stocks and the Rail-Sea-Rail
+target of 120 MT by FY30; fewer trucks on haul roads cuts dust and emissions. Pilot path: a 90-day shadow-mode trial on one
+MCL/SECL siding cluster, then scale to the 100+ First Mile Connectivity sites and to iron ore corridors (e.g. NMDC Kirandul–
+Visakhapatnam).
