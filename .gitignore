@@ -1,0 +1,4 @@
+reference-downloads/
+.venv/
+__pycache__/
+.playwright-cli/

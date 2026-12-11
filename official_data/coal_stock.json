@@ -1,0 +1,28 @@
+{
+  "publisher": "Central Electricity Authority, Fuel Management Division",
+  "report": "Daily Coal Stock Report",
+  "as_of": "2026-11-26",
+  "unit": "thousand tonnes",
+  "source_url": "https://npp.gov.in/public-reports/cea/daily/fuel/26-11-2026/dailyCoal1-2026-11-26.pdf",
+  "scope": "Public plant-level fuel context. Model siding and silo inventory are separate simulated quantities.",
+  "plants": [
+    {
+      "station": "Talcher STPS",
+      "state": "Odisha",
+      "capacity_mw": 3000,
+      "stock_kt": 354.1,
+      "normative_stock_kt": 640.9,
+      "receipt_kt": 35.9,
+      "consumption_kt": 23.6
+    },
+    {
+      "station": "Darlipali STPS",
+      "state": "Odisha",
+      "capacity_mw": 1600,
+      "stock_kt": 316.5,
+      "normative_stock_kt": 318.0,
+      "receipt_kt": 19.7,
+      "consumption_kt": 25.2
+    }
+  ]
+}
