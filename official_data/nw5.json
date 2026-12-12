@@ -1,0 +1,18 @@
+{
+  "catalogue": "https://digitwingrandchallenge.nldsl.in/portal/data-sources",
+  "theme": "DigiTwin",
+  "publisher": "Inland Waterways Authority of India",
+  "source_url": "https://iwai.gov.in/offerings/national-waterway/national-waterways5",
+  "source_kind": "Published project alignment",
+  "status": "Planned development",
+  "phases": [
+    {
+      "name": "Paradip / Dhamra to Pankapal",
+      "km": 212
+    },
+    {
+      "name": "Pankapal to Talcher",
+      "km": 120
+    }
+  ]
+}

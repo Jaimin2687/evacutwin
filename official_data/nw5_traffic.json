@@ -1,0 +1,13 @@
+{
+  "catalogue": "https://digitwingrandchallenge.nldsl.in/portal/data-sources",
+  "theme": "DigiTwin",
+  "publisher": "Inland Waterways Authority of India",
+  "source_url": "https://iwai.gov.in/monthly-cargo-data",
+  "report": "Statement of Cargo/Traffic movement for Oct-2024",
+  "scope": "Entire National Waterway 5, all reported cargo",
+  "unit": "metric tonnes",
+  "observations": [
+    {"period": "2023-10", "tonnes": 18247},
+    {"period": "2024-10", "tonnes": 8859}
+  ]
+}

@@ -1,0 +1,5 @@
+reference-downloads/
+.venv/
+__pycache__/
+.playwright-cli/
+.evacutwin.sqlite3*
