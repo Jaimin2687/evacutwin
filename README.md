@@ -24,4 +24,4 @@ Open [the dispatch planner](http://127.0.0.1:8721). Compare the two-rake FIFO an
 
 In the normal shift, FIFO releases rake B 30 minutes after its deadline. The fixture charges one hour at ₹150 for each of its 59 wagons, yielding ₹8,850 of modeled exposure. CP-SAT schedules B first and a SimPy replay releases both rakes within their deadlines. The script checks both results.
 
-The planner uses synthetic operating inputs. The bundled [CEA plant observations](official_data/coal_stock.json) provide dated context. To download and verify the original 26 November 2026 report, run `python3 tools/fetch_public_report.py`. The seeded planner works offline after dependency installation.
+The operating scenario is a synthetic test fixture. The published location dataset comes from the ICEGATE / CBIC entry under DigiTwin in the [participant catalogue](https://digitwingrandchallenge.nldsl.in/portal/data-sources). The [port records](official_data/port_locations.json) preserve the source row and file checksum. Run `python3 tools/fetch_public_report.py` to reproduce the source download. Operational validation requires portal-listed inputs for the modeled quantities.

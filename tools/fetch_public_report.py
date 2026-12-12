@@ -4,9 +4,9 @@ from pathlib import Path
 from tempfile import NamedTemporaryFile
 import subprocess
 
-URL = 'https://npp.gov.in/public-reports/cea/daily/fuel/26-11-2026/dailyCoal1-2026-11-26.pdf'
-EXPECTED_SHA256 = '83ecf39001c9905e209767d921e10d17015f3886138509676cce3f911b50f633'
-DESTINATION = Path(__file__).resolve().parents[1] / "reference-downloads" / 'cea-coal-stock-2026-11-26.pdf'
+URL = 'https://www.icegate.gov.in/sites/default/files/2022-12/ICEGATE%202.0%20live%20locations%20B1234.pdf'
+EXPECTED_SHA256 = '125c0a3c5e9bd870abe76ee695d9cedaab8e27ae25f636d1d20f94465b4365d4'
+DESTINATION = Path(__file__).resolve().parents[1] / "reference-downloads/icegate-locations.pdf"
 
 
 def main():

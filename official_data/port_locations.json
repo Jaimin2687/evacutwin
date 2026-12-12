@@ -1,0 +1,21 @@
+{
+  "catalogue": "https://digitwingrandchallenge.nldsl.in/portal/data-sources",
+  "theme": "DigiTwin",
+  "publisher": "ICEGATE / CBIC",
+  "source_url": "https://www.icegate.gov.in/sites/default/files/2022-12/ICEGATE%202.0%20live%20locations%20B1234.pdf",
+  "source_sha256": "125c0a3c5e9bd870abe76ee695d9cedaab8e27ae25f636d1d20f94465b4365d4",
+  "ports": [
+    {
+      "name": "Paradip (Paradeep)",
+      "code": "INPRT1",
+      "category": "SEA",
+      "row": 141
+    },
+    {
+      "name": "Dhamra",
+      "code": "INDMA1",
+      "category": "SEA",
+      "row": 114
+    }
+  ]
+}

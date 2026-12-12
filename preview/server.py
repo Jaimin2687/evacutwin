@@ -14,7 +14,7 @@ from verify_demurrage_fixture import replay, schedule
 
 SCENARIOS = {"Normal shift": (60, 60), "Slow loading at silo A": (100, 60),
              "Slow loading at silo B": (60, 110)}
-STOCK = json.loads((ROOT / "official_data/coal_stock.json").read_text())
+LOCATIONS = json.loads((ROOT / "official_data/port_locations.json").read_text())
 
 
 @lru_cache(maxsize=len(SCENARIOS))
@@ -27,7 +27,7 @@ def plans(scenario):
 def snapshot(db):
     version, scenario, approved = db.execute("select * from shift").fetchone()
     return dict(version=version, scenario=scenario, approved=bool(approved),
-                options=list(SCENARIOS), plans=plans(scenario), stock=STOCK)
+                options=list(SCENARIOS), plans=plans(scenario), locations=LOCATIONS)
 
 
 class Handler(BaseHTTPRequestHandler):

@@ -15,7 +15,7 @@
 <p class="help">Each rake has 59 wagons. Every started hour of excess detention costs ₹150 per wagon in this scenario.</p></section>
 <aside><h2>Modeled exposure avoided</h2><strong id="total" class="total">…</strong><div class="line"><span>FIFO exposure</span><strong id="before"></strong></div><div class="line"><span>Optimized exposure</span><strong id="after"></strong></div>
 <label for="scenario">Shift conditions</label><select id="scenario" disabled></select><button id="approve" disabled>Approve optimized plan</button><p id="version" class="help"></p><p role="status" id="notice"></p></aside></div>
-<section class="records"><div class="title"><h2>Plant coal stocks</h2><a id="source">CEA report</a></div><small id="asof"></small><table><thead><tr><th>Station</th><th>Actual stock</th><th>Normative stock</th></tr></thead><tbody id="plants"></tbody></table></section>
+<section class="records"><div class="title"><h2>Odisha port locations</h2><a id="source">ICEGATE directory</a></div><small id="asof"></small><table><thead><tr><th>Port</th><th>Location code</th><th>Category</th></tr></thead><tbody id="plants"></tbody></table></section>
 </main><script>
 const by=id=>document.getElementById(id);
 const money=n=>'₹'+n.toLocaleString('en-IN');
@@ -46,8 +46,8 @@ function render(data){
  by('scenario').replaceChildren(...data.options.map(o=>new Option(o,o)));by('scenario').value=data.scenario;by('scenario').disabled=false;
  by('approve').disabled=data.approved;by('approve').textContent=data.approved?'Plan approved':'Approve optimized plan';
  by('version').textContent='Revision '+data.version+' · '+(data.approved?'Active plan':'Awaiting approval');
- by('asof').textContent='Observed '+data.stock.as_of+' · thousand tonnes';by('source').href=data.stock.source_url;
- rows('plants',data.stock.plants.map(p=>[p.station,p.stock_kt,p.normative_stock_kt]));
+ by('asof').textContent='ICEGATE 2.0 · Location directory';by('source').href=data.locations.source_url;
+ rows('plants',data.locations.ports.map(p=>[p.name,p.code,p.category]));
 }
 async function refresh(){const r=await fetch('/api/shift');if(!r.ok)throw Error('Could not load the shift.');render(await r.json())}
 async function update(action,fields={}){
