@@ -14,7 +14,7 @@ python3.13 -m venv .venv
 .venv/bin/python preview/server.py --port 8721
 ```
 
-Open [the dispatch planner](http://127.0.0.1:8721). Compare the two-rake FIFO and optimized schedules, select a slowdown, then approve the new schedule. SQLite stores the shift version and approval across reloads. To start an independent shift, pass `--db` with a new database file path.
+Open [the dispatch planner](http://127.0.0.1:8721). Open the synthetic demo to compare the two-rake FIFO and optimized schedules, select a slowdown, then approve the new schedule. SQLite stores the shift version and approval across reloads. To start an independent shift, pass `--db` with a new database file path.
 
 ## Verify the fixture
 
@@ -25,3 +25,7 @@ Open [the dispatch planner](http://127.0.0.1:8721). Compare the two-rake FIFO an
 In the normal shift, FIFO releases rake B 30 minutes after its deadline. The fixture charges one hour at ₹150 for each of its 59 wagons, yielding ₹8,850 of modeled exposure. CP-SAT schedules B first and a SimPy replay releases both rakes within their deadlines. The script checks both results.
 
 The operating scenario is a synthetic test fixture. The published location dataset comes from the ICEGATE / CBIC entry under DigiTwin in the [participant catalogue](https://digitwingrandchallenge.nldsl.in/portal/data-sources). The [port records](official_data/port_locations.json) preserve the source row and file checksum. Run `python3 tools/fetch_public_report.py` to reproduce the source download. Operational validation requires portal-listed inputs for the modeled quantities.
+
+## Portal-backed corridor view
+
+The default view calculates 332 km of planned development from IWAI’s published 212 km and 120 km phases of National Waterway 5. ICEGATE supplies the port codes. Those sources describe infrastructure and locations. An operational optimization run requires siding-level event logs, wagon and stock data, resource calendars and applicable charge rules. The page lists those missing inputs, and the optional synthetic demo exercises the solver independently.

@@ -3,11 +3,21 @@
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>EvacuTwin · Siding planner</title><link rel="icon" href="data:,">
 <style>
-:root{font:16px/1.5 system-ui,sans-serif;color:#19342d;background:#f2f3eb}*{box-sizing:border-box}body{margin:0}header{background:#163a30;color:#fff;padding:16px max(5vw,20px);display:flex;align-items:center;justify-content:space-between}header strong{letter-spacing:-.05em;font-size:1.35rem}header b{color:#c7e79a}small,.meta{color:#4c645a}header small{color:#c6d6cd}main{max-width:1200px;margin:auto;padding:35px 4vw}h1,h2,p{margin:0}h1{font-size:clamp(2.35rem,5vw,4.2rem);letter-spacing:-.065em;line-height:1.1}h2{font-size:1.25rem;letter-spacing:-.035em}.intro p{margin:8px 0 27px}.grid{display:grid;grid-template-columns:minmax(0,1.8fr) minmax(240px,1fr);gap:18px}section,aside{background:#fffef9;border:1px solid #cbd3c7;border-radius:5px;padding:clamp(16px,2.1vw,28px)}.title,.line{display:flex;justify-content:space-between;align-items:baseline;gap:12px}.scale{display:flex;justify-content:space-between;margin:28px 0 9px;font:12px monospace;color:#516158}.lane{display:flex;background:#e6ebe0;border-radius:3px;overflow:hidden;min-height:44px;margin:5px 0 18px}.block{display:grid;place-items:center;color:white;font-weight:650;font-size:.9rem;border-right:2px solid white}.a{background:#397456}.b{background:#536c89}.label{font-size:.84rem;font-weight:650}.total{font-size:clamp(2.45rem,5vw,4rem);font-weight:700;color:#1b6446;letter-spacing:-.06em}.line{border-bottom:1px solid #d6ddd3;padding:8px 0}.line span,.help{font-size:.84rem}.help{margin-top:12px;color:#4c645a}label{display:block;margin-top:16px;margin-bottom:4px}button,select{font:inherit;border-radius:4px;border:1px solid #84958a;padding:9px;width:100%;background:white;color:inherit}button{background:#204b3d;color:white;margin-top:14px;font-weight:650;cursor:pointer;transition:transform .15s}button:active{transform:scale(.985)}button:disabled{background:#dce5d9;color:#40544a;cursor:default}button:focus-visible,select:focus-visible,a:focus-visible{outline:3px solid #d59119;outline-offset:2px}table{border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums}td,th{border-bottom:1px solid #d7ded4;text-align:right;padding:8px 4px;font-size:.9rem}th{font-size:.72rem;color:#52655c}td:first-child,th:first-child{text-align:left}.records{margin-top:20px}a{color:#266447}#notice{color:#823f13}.subhead{margin-top:24px}@media(max-width:720px){main{padding:23px 14px}.grid{grid-template-columns:1fr}.title{flex-wrap:wrap;gap:2px}header{padding:12px 16px}th,td{font-size:.78rem}}@media(prefers-reduced-motion:reduce){button{transition:none}}
+:root{font:16px/1.5 system-ui,sans-serif;color:#19342d;background:#f2f3eb}*{box-sizing:border-box}body{margin:0}header{background:#163a30;color:#fff;padding:16px max(5vw,20px);display:flex;align-items:center;justify-content:space-between}header strong{letter-spacing:-.05em;font-size:1.35rem}header b{color:#c7e79a}small,.meta{color:#4c645a}header small{color:#c6d6cd}main{max-width:1200px;margin:auto;padding:35px 4vw}h1,h2,p{margin:0}h1{font-size:clamp(2.35rem,5vw,4.2rem);letter-spacing:-.065em;line-height:1.1}h2{font-size:1.25rem;letter-spacing:-.035em}.intro p{margin:8px 0 27px}.grid{display:grid;grid-template-columns:minmax(0,1.8fr) minmax(240px,1fr);gap:18px}section,aside{background:#fffef9;border:1px solid #cbd3c7;border-radius:5px;padding:clamp(16px,2.1vw,28px)}.title,.line{display:flex;justify-content:space-between;align-items:baseline;gap:12px}.scale{display:flex;justify-content:space-between;margin:28px 0 9px;font:12px monospace;color:#516158}.lane{display:flex;background:#e6ebe0;border-radius:3px;overflow:hidden;min-height:44px;margin:5px 0 18px}.block{display:grid;place-items:center;color:white;font-weight:650;font-size:.9rem;border-right:2px solid white}.a{background:#397456}.b{background:#536c89}.label{font-size:.84rem;font-weight:650}.total{font-size:clamp(2.45rem,5vw,4rem);font-weight:700;color:#1b6446;letter-spacing:-.06em}.line{border-bottom:1px solid #d6ddd3;padding:8px 0}.line span,.help{font-size:.84rem}.help{margin-top:12px;color:#4c645a}label{display:block;margin-top:16px;margin-bottom:4px}button,select{font:inherit;border-radius:4px;border:1px solid #84958a;padding:9px;width:100%;background:white;color:inherit}button{background:#204b3d;color:white;margin-top:14px;font-weight:650;cursor:pointer;transition:transform .15s}button:active{transform:scale(.985)}button:disabled{background:#dce5d9;color:#40544a;cursor:default}button:focus-visible,select:focus-visible,a:focus-visible{outline:3px solid #d59119;outline-offset:2px}table{border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums}td,th{border-bottom:1px solid #d7ded4;text-align:right;padding:8px 4px;font-size:.9rem}th{font-size:.72rem;color:#52655c}td:first-child,th:first-child{text-align:left}.records{margin-top:20px}.demo{padding-top:16px}summary{cursor:pointer}summary:focus-visible{outline:3px solid #d59119;outline-offset:4px}a{color:#266447}#notice{color:#823f13}.subhead{margin-top:24px}@media(max-width:720px){main{padding:23px 14px}.grid{grid-template-columns:1fr}.title{flex-wrap:wrap;gap:2px}header{padding:12px 16px}th,td{font-size:.78rem}}@media(prefers-reduced-motion:reduce){button{transition:none}}
 </style></head>
 <body>
 <header><strong>Evacu<b>Twin</b></strong><small>Talcher → Paradip</small></header>
-<main><div class="intro"><h1>Siding planner</h1><p class="meta">Compare dispatch orders for the simulated 09:00 loading shift.</p></div>
+<main>
+<div class="intro"><h1>Talcher–Paradip corridor</h1><p class="meta">Published records from the DigiTwin participant catalogue.</p></div>
+<section id="observed" aria-labelledby="observed-heading">
+<div class="title"><h2 id="observed-heading">National Waterway 5</h2><a id="iwai">IWAI source</a></div>
+<p class="total" id="planned-km"></p><p class="meta">Planned development length</p>
+<table><thead><tr><th>Development phase</th><th>Distance</th></tr></thead><tbody id="phases"></tbody></table>
+<h2 class="subhead">Dispatch model inputs needed</h2><ul id="missing"></ul>
+<p id="observed-status" role="status">Loading published records…</p>
+</section>
+<details class="records"><summary>Open synthetic scheduling demo</summary><div class="demo" id="demo">
+<div class="intro"><h1>Siding planner</h1><p class="meta">Compare dispatch orders for the simulated 09:00 loading shift.</p></div>
 <div class="grid"><section><div class="title"><h2>Loading sequence</h2><small>Shared loader · IST</small></div><div class="scale" id="ticks"></div>
 <div class="label">First come, first served</div><div id="fifo" class="lane"></div>
 <div class="label">Optimized dispatch</div><div id="optimized" class="lane"></div>
@@ -15,6 +25,7 @@
 <p class="help">Each rake has 59 wagons. Every started hour of excess detention costs ₹150 per wagon in this scenario.</p></section>
 <aside><h2>Modeled exposure avoided</h2><strong id="total" class="total">…</strong><div class="line"><span>FIFO exposure</span><strong id="before"></strong></div><div class="line"><span>Optimized exposure</span><strong id="after"></strong></div>
 <label for="scenario">Shift conditions</label><select id="scenario" disabled></select><button id="approve" disabled>Approve optimized plan</button><p id="version" class="help"></p><p role="status" id="notice"></p></aside></div>
+</div></details>
 <section class="records"><div class="title"><h2>Odisha port locations</h2><a id="source">ICEGATE directory</a></div><small id="asof"></small><table><thead><tr><th>Port</th><th>Location code</th><th>Category</th></tr></thead><tbody id="plants"></tbody></table></section>
 </main><script>
 const by=id=>document.getElementById(id);
@@ -46,8 +57,7 @@ function render(data){
  by('scenario').replaceChildren(...data.options.map(o=>new Option(o,o)));by('scenario').value=data.scenario;by('scenario').disabled=false;
  by('approve').disabled=data.approved;by('approve').textContent=data.approved?'Plan approved':'Approve optimized plan';
  by('version').textContent='Revision '+data.version+' · '+(data.approved?'Active plan':'Awaiting approval');
- by('asof').textContent='ICEGATE 2.0 · Location directory';by('source').href=data.locations.source_url;
- rows('plants',data.locations.ports.map(p=>[p.name,p.code,p.category]));
+
 }
 async function refresh(){const r=await fetch('/api/shift');if(!r.ok)throw Error('Could not load the shift.');render(await r.json())}
 async function update(action,fields={}){
@@ -59,5 +69,22 @@ async function update(action,fields={}){
  }catch(error){by('notice').textContent=error.message;await refresh().catch(()=>{})}
 }
 by('scenario').onchange=e=>update('scenario',{scenario:e.target.value});by('approve').onclick=()=>update('approve');
-refresh().catch(e=>by('notice').textContent=e.message);
+document.querySelector("details").addEventListener("toggle", event => {
+ if (event.currentTarget.open && !shift) refresh().catch(error => {by("notice").textContent=error.message;});
+});
+async function loadObserved(){
+ const response=await fetch("/api/observed");
+ if(!response.ok) throw Error("Could not load published corridor records.");
+ const data=await response.json();
+ by("planned-km").textContent=data.waterway.development_km+" km";
+ by("iwai").href=data.waterway.source_url;
+ rows("phases",data.waterway.phases.map(phase=>[phase.name,phase.km+" km"]));
+ const gaps=data.missing_inputs.map(gap=>{const item=document.createElement("li");item.textContent=gap;return item});
+ by("missing").replaceChildren(...gaps);
+ by("asof").textContent="ICEGATE 2.0 · Location directory";
+ by("source").href=data.locations.source_url;
+ rows("plants",data.locations.ports.map(port=>[port.name,port.code,port.category]));
+ by("observed-status").textContent="";
+}
+loadObserved().catch(error=>{by("observed-status").textContent=error.message;});
 </script></body></html>

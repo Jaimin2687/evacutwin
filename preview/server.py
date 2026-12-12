@@ -17,6 +17,25 @@ SCENARIOS = {"Normal shift": (60, 60), "Slow loading at silo A": (100, 60),
 LOCATIONS = json.loads((ROOT / "official_data/port_locations.json").read_text())
 
 
+WATERWAY = json.loads((ROOT / "official_data/nw5.json").read_text())
+MISSING_DISPATCH_INPUTS = (
+    "Timestamped rake arrival, placement, loading and release events by siding and rake",
+    "Rake wagon counts, eligible coal grades, lot quantities and silo stock by shift",
+    "Loader and track calendars, loading rates, outage windows and berth or stockyard constraints",
+    "Applicable siding free-time clocks, charge rules and reconciled actual detention bills",
+)
+
+
+def observed():
+    return {
+        "mode": "observed",
+        "locations": LOCATIONS,
+        "waterway": {**WATERWAY, "development_km": sum(phase["km"] for phase in WATERWAY["phases"])},
+        "dispatch_status": "missing_inputs",
+        "missing_inputs": MISSING_DISPATCH_INPUTS,
+    }
+
+
 @lru_cache(maxsize=len(SCENARIOS))
 def plans(scenario):
     durations = SCENARIOS[scenario]
@@ -26,7 +45,7 @@ def plans(scenario):
 
 def snapshot(db):
     version, scenario, approved = db.execute("select * from shift").fetchone()
-    return dict(version=version, scenario=scenario, approved=bool(approved),
+    return dict(mode="demo", version=version, scenario=scenario, approved=bool(approved),
                 options=list(SCENARIOS), plans=plans(scenario), locations=LOCATIONS)
 
 
@@ -41,6 +60,8 @@ class Handler(BaseHTTPRequestHandler):
         self.wfile.write(payload)
 
     def do_GET(self):
+        if self.path == "/api/observed":
+            return self.reply(200, observed())
         if self.path == "/api/history":
             with sqlite3.connect(self.server.db_path) as db:
                 db.row_factory = sqlite3.Row
