@@ -54,6 +54,24 @@ def validate(bundle):
     rakes = bundle.get("rakes")
     if not isinstance(rakes, list) or not 1 <= len(rakes) <= 80:
         raise ValueError("Supply between 1 and 80 rake records.")
+    outages = bundle.get("loader_outages", [])
+    if not isinstance(outages, list) or len(outages) > 80:
+        raise ValueError("Supply at most 80 documented loader outages.")
+    windows = []
+    for row in outages:
+        if not isinstance(row, dict):
+            raise ValueError("Each outage must be an object.")
+        provenance(row)
+        begin, end = [
+            int((moment(row.get(field)) - start).total_seconds() // 60)
+            for field in ("starts_at", "ends_at")
+        ]
+        if not 0 <= begin < end <= horizon:
+            raise ValueError("Each outage needs increasing timestamps within the shift.")
+        windows.append((begin, end))
+    windows.sort()
+    if any(previous[1] > current[0] for previous, current in zip(windows, windows[1:])):
+        raise ValueError("Combine overlapping loader outages into one documented window.")
     known = set()
     normalized = []
     for row in rakes:
@@ -72,11 +90,11 @@ def validate(bundle):
         wagons = integer(row, "wagons", 1, 500)
         rate = integer(row, "rupees_per_wagon_hour", 0, 100000)
         normalized.append((name, ready, deadline, duration, wagons * rate))
-    return normalized, horizon
+    return normalized, horizon, windows
 
 
 def run(bundle):
-    jobs, horizon = validate(bundle)
+    jobs, horizon, windows = validate(bundle)
     model = cp_model.CpModel()
     intervals, starts, costs = [], [], []
     for name, ready, deadline, duration, hourly in jobs:
@@ -87,6 +105,10 @@ def run(bundle):
         model.add(hours * 60 >= finish - deadline)
         starts.append(start)
         costs.append(hourly * hours)
+    intervals.extend(
+        model.new_fixed_size_interval_var(begin, end - begin, f"outage_{index}")
+        for index, (begin, end) in enumerate(windows)
+    )
     model.add_no_overlap(intervals)
     model.minimize(sum(costs))
     solver = cp_model.CpSolver()
@@ -99,6 +121,11 @@ def run(bundle):
         for idx in order:
             name, ready, deadline, duration, hourly = jobs[idx]
             begin = max(cursor, ready)
+            for outage_start, outage_end in windows:
+                if begin + duration <= outage_start:
+                    break
+                if begin < outage_end:
+                    begin = outage_end
             cursor = begin + duration
             excess = max(0, cursor - deadline)
             rows.append(dict(rake=name, start=begin, release=cursor,
@@ -112,6 +139,11 @@ def run(bundle):
         if fifo["within_horizon"] and fifo["rupees"] < proposed["rupees"]:
             proposed = fifo
     return {"schema": bundle["schema"], "input_sha256": sha256(json.dumps(bundle, sort_keys=True).encode()).hexdigest(),
-            "solver_status": solver.status_name(status), "shift_start": bundle["shift_start"],
+            "solver_status": solver.status_name(status),
+            "loader_outages": [{"start_minute": start, "end_minute": end} for start, end in windows],
+            "shift_source": {key: bundle[key] for key in ("source_url", "source_row")},
+            "rake_sources": [{key: row[key] for key in ("id", "source_url", "source_row")} for row in bundle["rakes"]],
+            "loader_outage_sources": [{key: row[key] for key in ("starts_at", "ends_at", "source_url", "source_row")}
+                                      for row in bundle.get("loader_outages", [])], "shift_start": bundle["shift_start"],
             "port_code": bundle["port_code"], "fifo": fifo, "proposed": proposed,
             "source_status": "Publisher-linked inputs supplied by the operator; source contents require independent verification."}
