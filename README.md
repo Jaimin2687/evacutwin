@@ -14,7 +14,7 @@ python3.13 -m venv .venv
 .venv/bin/python preview/server.py --port 8721
 ```
 
-Open [the dispatch planner](http://127.0.0.1:8721). Open the synthetic demo to compare the two-rake FIFO and optimized schedules, select a slowdown, then approve the new schedule. SQLite stores the shift version and approval across reloads. To start an independent shift, pass `--db` with a new database file path.
+Open [portal observations](http://127.0.0.1:8721) to inspect dated records or import a documented shift. Open the [synthetic demo](http://127.0.0.1:8721/demo) to compare the two-rake FIFO and optimized schedules, select a slowdown, then approve the new schedule. SQLite stores the shift version and approval across reloads. To start an independent shift, pass `--db` with a new database file path.
 
 ## Verify the fixture
 
@@ -28,7 +28,7 @@ The operating scenario is a synthetic test fixture. The published location datas
 
 ## Portal-backed corridor view
 
-The default view calculates 332 km of planned development from IWAI’s published 212 km and 120 km phases of National Waterway 5. ICEGATE supplies the port codes. Those sources describe infrastructure and locations. An operational optimization run requires siding-level event logs, wagon and stock data, resource calendars and applicable charge rules. The page lists those missing inputs, and the optional synthetic demo exercises the solver independently.
+The default view calculates 332 km of planned development from IWAI’s published 212 km and 120 km phases of National Waterway 5. ICEGATE supplies the port codes. Those sources describe infrastructure and locations. An operational optimization run requires siding-level event logs, wagon and stock data, resource calendars and applicable charge rules. The [monthly all-cargo observations](official_data/nw5_traffic.json) give a whole-waterway October year-over-year decline of 9,388 tonnes (51.4%). Both calendar months are historical. They cannot identify a particular rake, commodity or coal evacuation flow.
 
 | Operational input | Minimum fields and units | Why the model needs it |
 |---|---|---|
@@ -38,3 +38,14 @@ The default view calculates 332 km of planned development from IWAI’s publishe
 | Charge rules and validation records | Free minutes by siding and wagon type, tariff in rupees per wagon-hour, effective dates, observed invoices in rupees | Price the approved plan and validate estimated exposure |
 
 The published National Waterway 5 phases describe a planned waterway. They provide neither an operating rail distance nor a travel-time calibration. The observed JSON is available from `/api/observed` for inspection and handoff.
+
+
+## Portal-only operation
+
+The default route calculates category totals and checks the corridor destinations against the Odisha entries in the December 2022 ICEGATE directory. Every location retains its source row and effective date. Public location codes establish identity. They do not establish current throughput, linked railway capacity or availability of any rake.
+
+Upload a JSON file in the documented format on the portal page, or POST it to `/api/portal/plan`. Required fields are validated before dispatch calculation. Each documented shift and rake must link to a supported portal publisher and identify a row or rule. The local application reads the supplied values and never fetches operator-entered URLs. A permitted publisher URL establishes attribution only; an operator must verify each source actually supports the submitted value. The solver schedules a single shared loader with pre-reserved stock, known eligibility, observed ready times, durations, deadlines and applicable flat rates. Results include the normalized input checksum, solver status, both release sequences, minutes relative to shift start, projected exposure and horizon feasibility. The run is ephemeral. Use `.venv/bin/python tools/test_operations.py` to check rounding, ordering, invalid submissions and infeasibility.
+
+### Operating gaps
+
+The public extracts contain no Talcher rake positions, placements, free-time clocks, track slots, wagon classes, coal lot mass or grades, calibrated loader rates, stock arrivals, or port berth/yard calendars. A production plan needs source access for these inputs, checks against billed tariffs, and actual release and detention records for holdout validation. The single-loader solver omits variable/graded penalties, multiple loading points, stock blending, interlocking constraints, live telemetry, grade loss, time-dependent port availability and network transit congestion. The simulated route supports approval against a local revision. Source-linked plans are advisory comparisons only. Authentication, live adapters, a physical silo sensor, multi-site operation and the proposed shadow-mode pilot remain outstanding.

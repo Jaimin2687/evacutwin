@@ -11,6 +11,7 @@ HERE = Path(__file__).resolve().parent
 ROOT = HERE.parent
 sys.path.insert(0, str(ROOT / "tools"))
 from verify_demurrage_fixture import replay, schedule
+from operations import run
 
 SCENARIOS = {"Normal shift": (60, 60), "Slow loading at silo A": (100, 60),
              "Slow loading at silo B": (60, 110)}
@@ -62,6 +63,17 @@ class Handler(BaseHTTPRequestHandler):
     def do_GET(self):
         if self.path == "/api/observed":
             return self.reply(200, observed())
+        if self.path == "/api/portal":
+            traffic = json.loads((ROOT / "official_data/nw5_traffic.json").read_text())
+            before, after = traffic["observations"]
+            change = after["tonnes"] - before["tonnes"]
+            traffic.update(change_tonnes=change, percent_change=100 * change / before["tonnes"])
+            rows = json.loads((ROOT / "official_data/odisha_locations.json").read_text())
+            categories = {name: sum(r["category"] == name for r in rows) for name in sorted({r["category"] for r in rows})}
+            return self.reply(200, {"locations": rows, "categories": categories, "source": LOCATIONS, "traffic": traffic, "waterway": observed()["waterway"],
+                                    "destinations": [p["code"] for p in LOCATIONS["ports"] if any(r["code"] == p["code"] for r in rows)]})
+        if self.path == "/demo":
+            return self.reply(200, (HERE / "index.html").read_bytes(), "text/html; charset=utf-8")
         if self.path == "/api/history":
             with sqlite3.connect(self.server.db_path) as db:
                 db.row_factory = sqlite3.Row
@@ -71,10 +83,20 @@ class Handler(BaseHTTPRequestHandler):
             with sqlite3.connect(self.server.db_path) as db:
                 return self.reply(200, snapshot(db))
         if self.path == "/":
-            return self.reply(200, (HERE / "index.html").read_bytes(), "text/html; charset=utf-8")
+            return self.reply(200, (HERE / "portal.html").read_bytes(), "text/html; charset=utf-8")
         self.send_error(404)
 
     def do_POST(self):
+        if self.path == "/api/portal/plan":
+            if self.headers.get_content_type() != "application/json":
+                return self.reply(415, {"error": "JSON required"})
+            try:
+                size = int(self.headers.get("Content-Length", "0"))
+                if not 0 < size <= 262144:
+                    return self.reply(413, {"error": "Limit the bundle to 256 KiB."})
+                return self.reply(200, run(json.loads(self.rfile.read(size))))
+            except (ValueError, TypeError, OverflowError, RecursionError) as error:
+                return self.reply(400, {"error": str(error)})
         if self.path not in ("/api/scenario", "/api/approve"):
             return self.send_error(404)
         if self.headers.get_content_type() != "application/json":

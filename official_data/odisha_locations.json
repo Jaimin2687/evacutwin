@@ -1,0 +1,58 @@
+[
+  {
+    "row": "4",
+    "code": "INBLE6",
+    "category": "ICD",
+    "name": "CONCOR ICD, MOUZA-BAMPADA, REMUNA, BALASORE-756056",
+    "effective": "16/11/2022"
+  },
+  {
+    "row": "35",
+    "code": "INSKD6",
+    "category": "ICD",
+    "name": "ICD KALINGANAGAR,KHURUNTI,KIC,JAJPUR,ODISHA 755026",
+    "effective": "16/11/2022"
+  },
+  {
+    "row": "42",
+    "code": "INJSG6",
+    "category": "ICD",
+    "name": "CONCOR ICD, DEBADIH, JHARSUGUDA DISTRICT, ODISHA",
+    "effective": "16/11/2022"
+  },
+  {
+    "row": "108",
+    "code": "INGPR1",
+    "category": "SEA",
+    "name": "GOPALPUR PORT, ORISSA",
+    "effective": "24/11/2022"
+  },
+  {
+    "row": "114",
+    "code": "INDMA1",
+    "category": "SEA",
+    "name": "DHAMRA PORT, DOSINGA, BHADRAKH, ODISHA 756171",
+    "effective": "24/11/2022"
+  },
+  {
+    "row": "117",
+    "code": "INJJK6",
+    "category": "ICD",
+    "name": "RAIL LINKED ICD- JAJPUR, ODISHA-755026",
+    "effective": "24/11/2022"
+  },
+  {
+    "row": "141",
+    "code": "INPRT1",
+    "category": "SEA",
+    "name": "PARADEEP PORT CUSTOM HOUSE PARADEEP ORISSA 754142",
+    "effective": "24/11/2022"
+  },
+  {
+    "row": "165",
+    "code": "INBBI4",
+    "category": "AIR",
+    "name": "BHUBANESWAR AIR CARGO, BHUBANESWAR, ORISSA",
+    "effective": "8/12/2022"
+  }
+]
