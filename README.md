@@ -29,3 +29,12 @@ The operating scenario is a synthetic test fixture. The published location datas
 ## Portal-backed corridor view
 
 The default view calculates 332 km of planned development from IWAI’s published 212 km and 120 km phases of National Waterway 5. ICEGATE supplies the port codes. Those sources describe infrastructure and locations. An operational optimization run requires siding-level event logs, wagon and stock data, resource calendars and applicable charge rules. The page lists those missing inputs, and the optional synthetic demo exercises the solver independently.
+
+| Operational input | Minimum fields and units | Why the model needs it |
+|---|---|---|
+| Rake movements | Rake and siding identifiers, event type, timestamp with timezone, wagons per rake | Establish the sequence and the detention clock |
+| Coal inventory and requirements | Lot and silo identifiers, tonnes, grade or calorific value, observation time | Keep assignments feasible and preserve lot provenance |
+| Rail and port constraints | Track and loader calendars, tonnes per hour, outages, stockyard capacity in tonnes, berth windows and confirmed rail transit times | Prevent double allocation and overloading |
+| Charge rules and validation records | Free minutes by siding and wagon type, tariff in rupees per wagon-hour, effective dates, observed invoices in rupees | Price the approved plan and validate estimated exposure |
+
+The published National Waterway 5 phases describe a planned waterway. They provide neither an operating rail distance nor a travel-time calibration. The observed JSON is available from `/api/observed` for inspection and handoff.
