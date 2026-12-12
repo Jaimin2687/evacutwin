@@ -6,17 +6,17 @@ import simpy
 from ortools.sat.python import cp_model
 
 
-def schedule():
-    deadlines = [180, 90]
+def schedule(deadlines=(180, 90), durations=(60, 60)):
+    horizon = sum(durations)
     model = cp_model.CpModel()
     intervals = []
     starts = []
     exposure = []
     for index, deadline in enumerate(deadlines):
-        start = model.new_int_var(0, 60, f"start_{index}")
-        end = model.new_int_var(60, 120, f"end_{index}")
-        intervals.append(model.new_interval_var(start, 60, end, f"load_{index}"))
-        hours = model.new_int_var(0, 2, f"excess_hours_{index}")
+        start = model.new_int_var(0, horizon - durations[index], f"start_{index}")
+        end = model.new_int_var(durations[index], horizon, f"end_{index}")
+        intervals.append(model.new_interval_var(start, durations[index], end, f"load_{index}"))
+        hours = model.new_int_var(0, ceil(horizon / 60), f"excess_hours_{index}")
         model.add(60 * hours >= end - deadline)
         starts.append(start)
         exposure.append(hours * 59 * 150)
@@ -30,18 +30,18 @@ def schedule():
     return sorted(range(len(starts)), key=lambda i: solver.value(starts[i]))
 
 
-def replay(order):
+def replay(order, deadlines=(180, 90), durations=(60, 60)):
     env = simpy.Environment()
     loader = simpy.Resource(env, capacity=1)
-    jobs = [("A", 180), ("B", 90)]
+    jobs = list(zip(("A", "B"), deadlines, durations))
     releases = []
 
-    def load(name, deadline):
+    def load(name, deadline, duration):
         with loader.request() as request:
             yield request
-            yield env.timeout(60)
+            yield env.timeout(duration)
             excess = max(0, env.now - deadline)
-            releases.append(dict(rake=name, release_minute=env.now,
+            releases.append(dict(rake=name, start_minute=env.now-duration, deadline=deadline, release_minute=env.now,
                                  excess_minutes=excess, exposure_rupees=59 * 150 * ceil(excess / 60)))
 
     for i in order:

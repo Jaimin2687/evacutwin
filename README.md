@@ -3,3 +3,25 @@
 An operations digital twin for coal rake loading and evacuation on the MCL Talcher–Paradip corridor, developed from the Beyond_Logic concept note for the NLDSL DigiTwin Grand Challenge.
 
 The prototype will replay siding operations, compare first-come-first-served scheduling with a constraint-based plan, and let a planner approve a versioned schedule. Start with the [implementation task](implementation-issue.md). The [original concept note](Beyond_Logic_27Nov2026_DigiTwin.pdf) and its [searchable transcript](concept-note-transcript.txt) record the proposal.
+
+## Run the dispatch preview
+
+From this directory, use Python 3.13 to create a virtual environment and start the local server.
+
+```sh
+python3.13 -m venv .venv
+.venv/bin/python -m pip install -r requirements.txt
+.venv/bin/python preview/server.py --port 8721
+```
+
+Open [the dispatch planner](http://127.0.0.1:8721). Compare the two-rake FIFO and optimized schedules, select a slowdown, then approve the new schedule. SQLite stores the shift version and approval across reloads. To start an independent shift, pass `--db` with a new database file path.
+
+## Verify the fixture
+
+```sh
+.venv/bin/python tools/verify_demurrage_fixture.py
+```
+
+In the normal shift, FIFO releases rake B 30 minutes after its deadline. The fixture charges one hour at ₹150 for each of its 59 wagons, yielding ₹8,850 of modeled exposure. CP-SAT schedules B first and a SimPy replay releases both rakes within their deadlines. The script checks both results.
+
+The planner uses synthetic operating inputs. The bundled [CEA plant observations](official_data/coal_stock.json) provide dated context. To download and verify the original 26 November 2026 report, run `python3 tools/fetch_public_report.py`. The seeded planner works offline after dependency installation.
